@@ -29,8 +29,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
           cache: npm
@@ -53,7 +53,7 @@ jobs:
       # réglages Pages, GitHub répond encore /le-kiosque et le site serait
       # reconstruit avec l’ancien sous-chemin.
       - if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Construire le site
         # Sans JavaScript, l’heure du match en cours est celle du build.
         # Montréal, pas UTC : un visiteur voit une heure cohérente.
@@ -61,7 +61,7 @@ jobs:
         env:
           TZ: America/Toronto
       - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: dist
 
@@ -73,8 +73,8 @@ jobs:
     timeout-minutes: 40
     needs: test
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
           cache: npm
@@ -89,7 +89,7 @@ jobs:
             n=$((n+1))
           done
       - name: Cache Playwright Chromium
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
@@ -110,7 +110,7 @@ jobs:
         env:
           TZ: America/Toronto
       - if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: rapport-playwright
           path: |
@@ -133,7 +133,7 @@ jobs:
       # publie son propre SHA ; la concurrence annule un run plus ancien.
       - name: Déployer GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
         continue-on-error: true
       - name: Pause avant un nouvel essai
         if: steps.deployment.outcome == 'failure'
@@ -141,7 +141,7 @@ jobs:
       - name: Déployer GitHub Pages (essai 2)
         id: deployment2
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
         continue-on-error: true
       - name: Pause avant le dernier essai
         if: steps.deployment2.outcome == 'failure'
@@ -149,4 +149,4 @@ jobs:
       - name: Déployer GitHub Pages (essai 3)
         id: deployment3
         if: steps.deployment2.outcome == 'failure'
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
