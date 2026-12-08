@@ -30,13 +30,13 @@
   },
   "dependencies": {
     "le-socle": "github:azdak919/le-socle#5383db295867d3b0002d02ed39eb49fce8766faf",
-    "marked": "^18.2.1",
+    "marked": "^18.4.0",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@tailwindcss/cli": "4.3.5",
-    "basecoat-css": "1.2.1",
+    "basecoat-css": "1.3.0",
     "tailwindcss": "4.3.5"
   }
 }
