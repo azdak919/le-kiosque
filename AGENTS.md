@@ -80,7 +80,6 @@ pas dans ce dépôt.
 npm test                    # tests unitaires — doit rester vert
 npm run test:navigateur     # parcours Chromium de la démo (sql.js) sous un basePath renommé
 npm run test:continuity     # le test décisif du projet (voir plus bas)
-npm run typecheck           # tsc --noEmit (typage seul, aucune compilation)
 
 node packages/pipeline/src/cli.ts sync   --root examples/demo-journal
 node packages/pipeline/src/cli.ts build  --root examples/demo-journal
