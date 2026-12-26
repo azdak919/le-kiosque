@@ -111,3 +111,49 @@ test('ordinateur : la puce météo élargie (max/min et demain) est à côté de
   expect(rangee.avantBoutons).toBe(true);
   await ctx.close();
 });
+
+// Téléphone étroit, grand froid : le nom de ville abrégé (« St-Louis ») ne doit
+// jamais être coupé, même avec une police système large (DejaVu Sans, comme
+// sur Linux). La puce se resserre, puis masque « Demain » visuellement.
+const GRAND_FROID = {
+  current: { temperature_2m: -27.4, weather_code: 2, is_day: 1 },
+  daily: { weather_code: [2, 3], temperature_2m_max: [-21.1, -23.2], temperature_2m_min: [-31.4, -33] },
+};
+for (const theme of ['light', 'dark']) for (const largeur of [320, 360]) {
+  test(`nom de ville entier par grand froid à ${largeur} px (${theme})`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: largeur, height: 740 }, colorScheme: theme, isMobile: true, hasTouch: true });
+    await ctx.route('https://le-radar.ca/**', (route) => route.abort());
+    await ctx.route(/open-meteo\.com/, (route) => route.fulfill({
+      status: 200, contentType: 'application/json',
+      body: JSON.stringify(route.request().url().includes('geocoding') ? FAUX_GEO : GRAND_FROID),
+    }));
+    await ctx.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => {
+        const st = document.createElement('style');
+        st.textContent = '.weather-chip, .weather-chip * { font-family: "DejaVu Sans" !important; }';
+        document.head.appendChild(st);
+      });
+    });
+    const page = await ctx.newPage();
+    await page.goto('/autre-nom/demo/');
+    const puce = page.locator('.masthead-weather-dock .weather-chip:not(.weather-chip--attente)').first();
+    await expect(puce).toBeVisible({ timeout: 10000 });
+    await expect(puce.locator('.weather-chip__temp')).toHaveText('-27°');
+    await page.waitForTimeout(500);
+    const m = await puce.evaluate((e) => {
+      const nom = e.querySelector('.weather-chip__name');
+      return {
+        nom: nom.textContent,
+        coupe: nom.scrollWidth > nom.clientWidth + 1,
+        debord: e.scrollWidth > e.clientWidth + 1,
+        h: e.getBoundingClientRect().height,
+        horloge: document.querySelector('.masthead-clock').getBoundingClientRect().height,
+      };
+    });
+    expect(m.nom.length).toBeGreaterThan(0);
+    expect(m.coupe, `nom de ville coupé : ${m.nom}`).toBe(false);
+    expect(m.debord, 'puce qui déborde').toBe(false);
+    expect(Math.abs(m.h - m.horloge), 'même hauteur que la date').toBeLessThanOrEqual(1);
+    await ctx.close();
+  });
+}
