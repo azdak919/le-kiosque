@@ -3588,6 +3588,17 @@ html {
   .masthead-weather-dock .weather-chip__today { gap: 4px; }
   .masthead-weather-dock .weather-chip__tomorrow { margin-left: 4px; padding-left: 4px; }
 }
+/* Téléphone, place insuffisante (voir fitWeatherName) : puce resserrée, puis
+   « Demain » masqué visuellement seulement, pour garder le nom de ville entier. */
+@media (max-width: 720px) {
+  .masthead-weather-dock .weather-chip.weather-chip--serre { padding-left: 6px; padding-right: 6px; gap: 3px; }
+  .masthead-weather-dock .weather-chip--serre .weather-chip__today { gap: 3px; }
+  .masthead-weather-dock .weather-chip--serre .weather-chip__tomorrow { margin-left: 3px; padding-left: 3px; gap: 2px; }
+  .masthead-weather-dock .weather-chip--sans-demain .weather-chip__tomorrow > .weather-chip__label {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+}
 
 /* Bandeau sports sous la radio (parité LE-RADAR PR 394) : hors du mât,
  * avant la nav et le fil. Hauteur réservée dès le premier paint pour

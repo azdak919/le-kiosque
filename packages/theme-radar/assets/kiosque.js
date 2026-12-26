@@ -1858,6 +1858,13 @@
   ];
   function fitWeatherName(nameEl, full, status) {
     nameEl.textContent = full;
+    /* Téléphone : le nom peut rétrécir (flex) et se faire couper net
+       (« St-Lou ») quand les températures négatives et une police large
+       prennent la place. Après les abréviations, on resserre la puce, puis
+       on masque visuellement « Demain » (l’icône et la température restent,
+       le mot reste lu par les lecteurs d’écran). */
+    var chip = nameEl.closest('.weather-chip');
+    if (chip) chip.classList.remove('weather-chip--serre', 'weather-chip--sans-demain');
     var trop = function () {
       return nameEl.scrollWidth > nameEl.clientWidth + 1 ||
         (status && status.scrollWidth > status.clientWidth + 1);
@@ -1865,6 +1872,9 @@
     for (var k = 0; k < WEATHER_ABREGER.length && trop(); k++) {
       nameEl.textContent = WEATHER_ABREGER[k](nameEl.textContent);
     }
+    if (!chip || !chip.closest('.masthead-weather-dock')) return;
+    if (trop()) chip.classList.add('weather-chip--serre');
+    if (trop()) chip.classList.add('weather-chip--sans-demain');
   }
 
   /* Jour i des prévisions quotidiennes Open-Meteo (0 = aujourd’hui, 1 = demain). */
