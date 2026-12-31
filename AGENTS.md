@@ -8,6 +8,17 @@
 > [`SUITE.md`](SUITE.md) est conservé uniquement comme pointeur historique : il
 > ne porte aucune décision, dette ou état de livraison.
 
+## Règles obligatoires pour les agents
+
+- Faire uniquement ce que demande l’issue, sans remaniement non demandé. Travailler sur une branche et ouvrir une pull request vers `main` ; ne jamais pousser directement sur `main`.
+- Chaque commit est signé `Azdak <azdak-qc@proton.me>`, auteur et committer, avec `git commit -s` (ligne `Signed-off-by`, exigée par la vérification DCO). Configurer ces valeurs localement pour le dépôt.
+- Ne jamais mentionner le nom légal du propriétaire, son domaine personnel ni ses autres adresses de courriel dans le code, les commits (y compris leur auteur), la configuration ou la documentation. Ce projet est publié uniquement sous le pseudonyme Azdak.
+- Ne jamais faire de push forcé ni réécrire un historique déjà poussé. Ajouter explicitement les fichiers voulus (`git add chemin/vers/fichier`) ; jamais `git add -A` ni `git add .`.
+- Ne jamais désactiver un workflow ou un test pour faire taire un échec : corriger la cause.
+- Ne toucher à aucun secret. Ne jamais versionner de jeton ni de secret.
+- Quand un chantier change, mettre à jour dans la même pull request le « Registre officiel de livraison » ci-dessous, qui en tient lieu dans ce dépôt, ainsi que `CHANTIERS.md` s’il existe. Chaque chantier ouvert correspond à une seule issue GitHub portant l’étiquette « chantier ».
+- Rédiger l’interface et les textes en français, avec les termes de l’OQLF. Utiliser des systèmes de design libres et éprouvés plutôt que du CSS entièrement fait à la main, en respectant les conventions d’interface décrites plus bas.
+
 ---
 
 
@@ -23,7 +34,7 @@ checks CI verts (`test`) → **merge + delete branch**.
 **Fusion en local** : `git merge --no-ff` (ou squash local) signé `Azdak <azdak-qc@proton.me>` avec `Signed-off-by`, simple push de `main` (jamais de force push), puis suppression de la branche. Pas de fusion sur le site de GitHub : elle remplacerait l’auteur.  
 **Push ≠ livré** : avertir l’humain si la clôture n’est pas encore faite.  
 **LE-RADAR UI/CSS** : `npm run check` + Playwright (au minimum mât/smoke) avant push.
-**Worktree** : ne jamais versionner `node_modules`, même comme lien vers un autre clone. Relire `git status` avant `git add -A`.
+**Worktree** : ne jamais versionner `node_modules`, même comme lien vers un autre clone. Relire `git status` et ajouter uniquement les fichiers voulus.
 
 ### Photos = crédit photographe (comme les articles ont des signatures)
 
